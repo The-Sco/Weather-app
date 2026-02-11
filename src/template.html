@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather report</title>
+</head>
+<body>
+  <div class="loaderContainer">
+    <span class="loader"></span>
+  </div>
+  <div class="weather-app">
+    <search class="weather-app__search">
+      <input type="text" class="search__input" name="Search for location" placeholder="Search...">
+      <button type="button" class="search__button">Search</button>
+    </search>
+    <div class="weather-app__mainData">
+      <div class="mainData__header">
+        <h1 class="header__address"></h1>
+        <span class="header__conditions"></span>
+      </div>
+      <div class="mainData__iconContainer">
+        <img src="" alt="Weather icon" class="mainData__icon">
+      </div>
+      <div class="mainData__tempContainer">
+        <h2 class="mainData__temp"></h2>
+      </div>
+    </div>
+    <div class="weather-app__conditions">
+      <div class="conditionContainer">
+        <span class="condition__title">Feels like</span>
+        <span class="condition__data condition__feelsLike-data"></span>
+      </div>
+      <div class="conditionContainer">
+        <span class="condition__title">Wind speed</span>
+        <span class="condition__data condition__windspeed-data"></span>
+      </div>
+      <div class="conditionContainer">
+        <span class="condition__title">Humidity</span>
+        <span class="condition__data condition__humidity-data"></span>
+      </div>
+      <div class="conditionContainer">
+        <span class="condition__title">Visibility</span>
+        <span class="condition__data condition__visibility-data"></span>
+      </div>
+    </div>
+  </div>
+  <div class="changeFormatContainer">
+    <span class="changeFormatContainer__title">Change format</span>
+    <div class="changeFormatContainer__buttons">
+      <a href="#" class="changeFormatContainer__button">Metric</a>
+      <a href="#" class="changeFormatContainer__button">UK</a>
+      <a href="#" class="changeFormatContainer__button">USA</a>
+    </div>
+  </div>
+</body>
+</html>

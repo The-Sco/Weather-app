@@ -1,0 +1,225 @@
+@font-face {
+  font-family: "Inter";
+  src: url("./InterVariable.ttf");
+}
+
+html { font-size: 62.50%; }
+
+.loaderContainer {
+  display: none;
+}
+
+body[data-status="loading"] {
+  .loaderContainer {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+  }
+
+  .loader {
+    margin: auto;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    position: relative;
+    animation: rotate 1s linear infinite
+  }
+  .loader::before {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    inset: 0px;
+    border-radius: 50%;
+    border: 5px solid #FFF;
+    animation: prixClipFix 2s linear infinite ;
+  }
+  
+  .weather-app {
+    display: none;
+  }
+}
+
+@keyframes rotate {
+  100%   {transform: rotate(360deg)}
+}
+@keyframes prixClipFix {
+    0%   {clip-path:polygon(50% 50%,0 0,0 0,0 0,0 0,0 0)}
+    25%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 0,100% 0,100% 0)}
+    50%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,100% 100%,100% 100%)}
+    75%  {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 100%)}
+    100% {clip-path:polygon(50% 50%,0 0,100% 0,100% 100%,0 100%,0 0)}
+}
+
+
+:root {
+  --bg-body: #080c14;
+  --bg-main: #161d29;
+  --bg-card: #202b3c;
+  --text-bright: #f1f1f1;
+  --text-main: #c2c2c2;
+  --accent-color: rgb(83, 100, 247);
+  --accent-hover: rgb(77, 92, 226);
+  --border-color: #344258;
+
+  --text-basis-size: clamp(0.6rem, 1.2vw + 0.8rem, 2.4rem);
+  --scale-ratio: 1.20;
+  --font10: calc(var(--text-basis-size) / var(--scale-ratio) / var(--scale-ratio));
+  --font15: calc(var(--text-basis-size) / var(--scale-ratio));
+  --font25: calc(var(--text-basis-size) * var(--scale-ratio));
+  --font30: calc(var(--font25) * var(--scale-ratio));
+  --font35: calc(var(--font30) * var(--scale-ratio));
+  --font40: calc(var(--font35) * var(--scale-ratio));
+  --font45: calc(var(--font40) * var(--scale-ratio));
+  --font50: calc(var(--font45) * var(--scale-ratio));
+
+}
+
+* {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+*:focus {
+  outline: 3px solid var(--accent-color);
+}
+
+body {
+  background-color: var(--bg-body);
+  display: flex;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  color: var(--text-bright);
+  font-weight: 800;
+  line-height: 1;
+}
+span {
+  color: var(--text-main);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.weather-app {
+  background-color: var(--bg-main);
+  margin: auto auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  gap: 1rem;
+}
+.weather-app__search {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.search__input {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 2px solid var(--border-color);
+  font-size: var(--font10);
+  flex-grow: 1;
+}
+.search__button {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--accent-color);
+  color: var(--text-bright);
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.search__button:hover {
+  background-color: var(--accent-hover);
+}
+
+.weather-app__mainData {
+  text-align: center;
+  width: 100%;
+  margin-top: 0.8rem;
+}
+
+.header__address {
+  font-size: var(--font45);
+  margin-bottom: 0.6rem;
+}
+
+.header__conditions {
+  font-size: var(--font15);
+  font-weight: 400;
+}
+
+.mainData__icon {
+  width: clamp(12rem, 30vw, 360px);
+  height: auto;
+  margin: 1.4rem 0;
+}
+
+.mainData__temp {
+  font-size: var(--font30);
+}
+
+.weather-app__conditions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  flex-grow: 2;
+  width: 100%;
+  margin-top: 2.4rem;
+}
+
+.conditionContainer {
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  padding: 0.8rem;
+  flex-direction: column;
+  background-color: var(--bg-card);
+}
+.condition__title {
+  font-size: var(--font15);
+  font-weight: 400;
+}
+
+.condition__data {
+  font-size: var(--font15);
+  color: var(--text-bright);
+  font-weight: 600;
+}
+.changeFormatContainer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 2rem;
+  background-color: var(--bg-main);
+  padding: 0.8rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+.changeFormatContainer__title {
+  font-size: var(--font15);
+  font-weight: 400;
+}
+.changeFormatContainer__buttons {
+  display: flex;
+  justify-content: space-around;
+}
+.changeFormatContainer__button {
+  font-size: var(--font10);
+  font-weight: 600;
+  color: var(--text-bright);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.changeFormatContainer__button:hover {
+  color: var(--accent-color);
+}
